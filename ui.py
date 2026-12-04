@@ -92,7 +92,7 @@ def water_plot(row,col,button):
         return
     water_left -= 1
     water_label.setText(f"Water:{water_left}")
-    button.setText("watered")
+    button.setText("Fully Watered" if n[row,col] == 1 else "Watered")
     button.setStyleSheet("background-color: saddlebrown;color: white")
     water[row,col] = True
 gh.setAlignment(result_label,Qt.AlignmentFlag.AlignCenter)
@@ -107,7 +107,7 @@ def next_day():
     harvest += h
     n[riqe] = 0
     harvest_label.setText(f"Harvest:{harvest}/12")
-    if day == 10:
+    if day == 10 or harvest >= 12:
         if harvest >= 12:
             result_label.setText("You Win !")
         else:
